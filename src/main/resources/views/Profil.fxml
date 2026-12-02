@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jobprep.controllers.ProfilController"
+            style="-fx-background-color: #f0fafa;">
+    <left>
+        <VBox spacing="4"
+              style="-fx-background-color: #ffffff; -fx-padding: 24 16; -fx-min-width: 226;
+                     -fx-border-color: #c7e9e6; -fx-border-width: 0 1 0 0;">
+            <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding: 0 0 18 0;">
+                <Label text="%app.name" style="-fx-text-fill: #0d9488; -fx-font-size: 22; -fx-font-weight: bold;"/>
+                <Label text="%app.tagline" style="-fx-text-fill: #99d6d0; -fx-font-size: 14;"/>
+            </HBox>
+            <VBox alignment="CENTER" spacing="8"
+                  style="-fx-background-color: #e6f7f5; -fx-padding: 16; -fx-background-radius: 12;">
+                <StackPane fx:id="avatarPane"
+                           style="-fx-min-width: 72; -fx-min-height: 72; -fx-max-width: 72; -fx-max-height: 72;">
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #0d9488; -fx-min-width: 72; -fx-min-height: 72; -fx-background-radius: 36;">
+                        <Label fx:id="avatarLabel"
+                               style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <ImageView fx:id="photoView" fitWidth="72" fitHeight="72"
+                               preserveRatio="false" visible="false">
+                        <clip><javafx.scene.shape.Circle centerX="36" centerY="36" radius="36"/></clip>
+                    </ImageView>
+                </StackPane>
+                <Label fx:id="nomCompletLabel" text="Utilisateur"
+                       style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <Button text="%profil.photo" onAction="#handleChangePhoto"
+                        style="-fx-background-color: transparent; -fx-text-fill: #0d9488;
+                               -fx-font-size: 11; -fx-cursor: hand; -fx-border-color: #99d6d0;
+                               -fx-border-radius: 6; -fx-padding: 4 10;"/>
+            </VBox>
+            <Separator/>
+            <Button text="%nav.dashboard" onAction="#handleRetour" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.profile" maxWidth="Infinity"
+                    style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 13;
+                           -fx-font-weight: bold; -fx-padding: 10 14; -fx-background-radius: 8;
+                           -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="btnCVs" text="%nav.mycvs" onAction="#goCVs" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.offers" onAction="#goOffres" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="btnCandidatures" text="%nav.applications" onAction="#goCandidatures" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.ai" onAction="#goIA" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="btnBonus" text="%nav.bonus" onAction="#goBonus" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Separator/>
+            <Button text="%nav.logout" onAction="#handleLogout" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #dc2626; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #f0fafa; -fx-background-color: #f0fafa; -fx-border-color: transparent;">
+            <VBox spacing="24" style="-fx-padding: 36;">
+
+                <HBox spacing="20" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.10),14,0,0,3);">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label fx:id="emailHeaderLabel" text="email@example.com"
+                               style="-fx-text-fill: #5f7f7d; -fx-font-size: 13;"/>
+                        <Label text="%profil.edit"
+                               style="-fx-text-fill: #99b8b6; -fx-font-size: 11;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="16"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.08),12,0,0,2);">
+                    <Label text="%profil.section.personal"
+                           style="-fx-text-fill: #134e4a; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <HBox spacing="14">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6">
+                            <Label text="%profil.firstname" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                            <TextField fx:id="prenomField"
+                                       style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                              -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                              -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="6">
+                            <Label text="%profil.lastname" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                            <TextField fx:id="nomField"
+                                       style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                              -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                              -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                        </VBox>
+                    </HBox>
+                    <VBox spacing="6">
+                        <Label text="%profil.email" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                        <TextField fx:id="emailField"
+                                   style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                          -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                          -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="%profil.title" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                        <TextField fx:id="titreField" promptText="%profil.title.ph"
+                                   style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                          -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                          -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox fx:id="entrepriseBox" spacing="6" visible="false" managed="false">
+                        <Label text="%profil.company" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                        <TextField fx:id="entrepriseField" promptText="%profil.company.ph"
+                                   style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                          -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                          -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="%profil.bio" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="bioArea" promptText="%profil.bio.ph"
+                                  prefRowCount="3" wrapText="true"
+                                  style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                         -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                         -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="%profil.skills"
+                               style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="competencesArea" promptText="Java, Python, SQL, React..."
+                                  prefRowCount="2" wrapText="true"
+                                  style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                         -fx-prompt-text-fill: #99b8b6; -fx-padding: 10;
+                                         -fx-border-color: #99d6d0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                </VBox>
+
+                <VBox spacing="16"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.08),12,0,0,2);">
+                    <Label text="%profil.section.password"
+                           style="-fx-text-fill: #134e4a; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <HBox spacing="14">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6">
+                            <Label text="%profil.newpwd" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                            <PasswordField fx:id="newPasswordField" promptText="%profil.newpwd.ph"
+                                           style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                                  -fx-padding: 10; -fx-border-color: #99d6d0;
+                                                  -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="6">
+                            <Label text="%profil.confirmpwd" style="-fx-text-fill: #5f7f7d; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                            <PasswordField fx:id="confirmPasswordField" promptText="%profil.confirmpwd.ph"
+                                           style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                                  -fx-padding: 10; -fx-border-color: #99d6d0;
+                                                  -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.08),12,0,0,2);">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="%profil.section.exp" HBox.hgrow="ALWAYS"
+                               style="-fx-text-fill: #134e4a; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                        <Button text="%profil.add" onAction="#handleAddExperience"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                       -fx-font-size: 12; -fx-font-weight: bold; -fx-cursor: hand;
+                                       -fx-padding: 7 14; -fx-background-radius: 7;"/>
+                    </HBox>
+                    <VBox fx:id="experiencesContainer" spacing="8"/>
+                </VBox>
+
+                <VBox spacing="12"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.08),12,0,0,2);">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="%profil.section.edu" HBox.hgrow="ALWAYS"
+                               style="-fx-text-fill: #134e4a; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                        <Button text="%profil.add" onAction="#handleAddFormation"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                       -fx-font-size: 12; -fx-font-weight: bold; -fx-cursor: hand;
+                                       -fx-padding: 7 14; -fx-background-radius: 7;"/>
+                    </HBox>
+                    <VBox fx:id="formationsContainer" spacing="8"/>
+                </VBox>
+
+                <VBox spacing="12"
+                      style="-fx-background-color: #ffffff; -fx-padding: 24;
+                             -fx-border-color: #c7e9e6; -fx-border-radius: 14; -fx-background-radius: 14;
+                             -fx-effect: dropshadow(gaussian,rgba(13,148,136,0.08),12,0,0,2);">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="%profil.section.cert" HBox.hgrow="ALWAYS"
+                               style="-fx-text-fill: #134e4a; -fx-font-size: 16; -fx-font-weight: bold;"/>
+                        <Button text="%profil.add" onAction="#handleAddCertification"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                       -fx-font-size: 12; -fx-font-weight: bold; -fx-cursor: hand;
+                                       -fx-padding: 7 14; -fx-background-radius: 7;"/>
+                    </HBox>
+                    <VBox fx:id="certificationsContainer" spacing="8"/>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="14">
+                    <Label fx:id="messageLabel" text="" HBox.hgrow="ALWAYS"
+                           style="-fx-font-size: 13;"/>
+                    <Button text="%profil.save" onAction="#handleSave"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                   -fx-font-size: 13; -fx-font-weight: bold;
+                                   -fx-padding: 12 26; -fx-background-radius: 9; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

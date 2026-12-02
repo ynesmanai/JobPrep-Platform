@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jobprep.controllers.LoginController"
+      style="-fx-background-color: #f0fafa;">
+
+    <!-- Panneau gauche décoratif teal — labels avec fx:id pour traduction -->
+    <VBox alignment="CENTER" spacing="24" prefWidth="360"
+          style="-fx-background-color: #0d9488; -fx-padding: 56;">
+        <Label text="%app.name"
+               style="-fx-text-fill: white; -fx-font-size: 32; -fx-font-weight: bold;"/>
+        <Label text="%app.tagline"
+               style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 18; -fx-font-weight: 300;"/>
+        <VBox spacing="4" style="-fx-padding: 20 0 0 0;">
+            <Label text="─────────────────"
+                   style="-fx-text-fill: rgba(255,255,255,0.3); -fx-font-size: 10;"/>
+        </VBox>
+        <!-- Texte slogan traduit -->
+        <Label fx:id="leftSlogan"
+               text="Préparez votre carrière avec&#10;l'intelligence artificielle."
+               style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 14;
+                      -fx-text-alignment: center; -fx-line-spacing: 4;"
+               wrapText="true"/>
+        <VBox spacing="10" style="-fx-padding: 16 0 0 0;">
+            <Label fx:id="feat1" text="✔  CV bilingue FR / EN"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+            <Label fx:id="feat2" text="✔  Offres d'emploi filtrées"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+            <Label fx:id="feat3" text="✔  Assistant IA Gemini"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+            <Label fx:id="feat4" text="✔  Suivi de candidatures"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+        </VBox>
+    </VBox>
+
+    <!-- Formulaire connexion -->
+    <VBox alignment="CENTER" spacing="18" HBox.hgrow="ALWAYS" style="-fx-padding: 64 72;">
+
+        <!-- ═══ SÉLECTEUR DE LANGUE ═══ -->
+        <HBox alignment="CENTER_RIGHT" spacing="4" maxWidth="360">
+            <Label text="🌐"
+                   style="-fx-text-fill: #5f7f7d; -fx-font-size: 13;"/>
+            <ToggleButton fx:id="btnFr" text="FR"
+                          onAction="#switchToFr"
+                          style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                 -fx-font-size: 12; -fx-font-weight: bold;
+                                 -fx-padding: 6 14; -fx-cursor: hand;
+                                 -fx-background-radius: 8 0 0 8;
+                                 -fx-border-color: #0d9488; -fx-border-radius: 8 0 0 8;"/>
+            <ToggleButton fx:id="btnEn" text="EN"
+                          onAction="#switchToEn"
+                          style="-fx-background-color: transparent; -fx-text-fill: #0d9488;
+                                 -fx-font-size: 12; -fx-font-weight: bold;
+                                 -fx-padding: 6 14; -fx-cursor: hand;
+                                 -fx-background-radius: 0 8 8 0;
+                                 -fx-border-color: #0d9488; -fx-border-radius: 0 8 8 0;"/>
+        </HBox>
+
+        <Label fx:id="labelWelcome" text="Bon retour !"
+               style="-fx-text-fill: #134e4a; -fx-font-size: 26; -fx-font-weight: bold;"/>
+        <Label fx:id="labelSubtitle" text="Connectez-vous à votre compte"
+               style="-fx-text-fill: #5f7f7d; -fx-font-size: 13;"/>
+
+        <VBox spacing="13" maxWidth="360">
+            <TextField fx:id="emailField" promptText="%login.email"
+                       style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                              -fx-prompt-text-fill: #99b8b6; -fx-padding: 13;
+                              -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                              -fx-background-radius: 8; -fx-font-size: 14;"/>
+            <PasswordField fx:id="passwordField" promptText="%login.password"
+                           style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                  -fx-prompt-text-fill: #99b8b6; -fx-padding: 13;
+                                  -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                  -fx-background-radius: 8; -fx-font-size: 14;"/>
+            <Label fx:id="errorLabel" text=""
+                   style="-fx-text-fill: #dc2626; -fx-font-size: 12;"/>
+            <Button fx:id="loginButton" text="%login.button"
+                    onAction="#handleLogin" maxWidth="Infinity"
+                    style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                           -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 13;
+                           -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button fx:id="registerButton" text="%login.register"
+                    onAction="#handleRegister" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #0d9488;
+                           -fx-font-size: 12; -fx-cursor: hand; -fx-border-color: transparent;"/>
+        </VBox>
+    </VBox>
+</HBox>

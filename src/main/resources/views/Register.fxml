@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jobprep.controllers.RegisterController"
+      style="-fx-background-color: #f0fafa;">
+
+    <!-- Panneau gauche décoratif teal -->
+    <VBox alignment="CENTER" spacing="20" prefWidth="340"
+          style="-fx-background-color: #0d9488; -fx-padding: 50;">
+        <Label text="%app.name"
+               style="-fx-text-fill: white; -fx-font-size: 30; -fx-font-weight: bold;"/>
+        <Label text="%app.tagline"
+               style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 16;"/>
+        <Label fx:id="leftSlogan" text="%register.slogan"
+               style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14;
+                      -fx-text-alignment: center;" wrapText="true"/>
+        <VBox spacing="10" style="-fx-padding: 20 0 0 0;">
+            <Label fx:id="feat1" text="%register.feat1"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+            <Label fx:id="feat2" text="%register.feat2"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+            <Label fx:id="feat3" text="%register.feat3"
+                   style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13;"/>
+        </VBox>
+    </VBox>
+
+    <!-- Formulaire -->
+    <ScrollPane fitToWidth="true" fitToHeight="true" HBox.hgrow="ALWAYS"
+                style="-fx-background: #f0fafa; -fx-background-color: #f0fafa; -fx-border-color: transparent;">
+        <VBox alignment="CENTER" spacing="14" style="-fx-padding: 46 60 46 60;">
+            <Label fx:id="titleLabel" text="%register.title"
+                   style="-fx-text-fill: #134e4a; -fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label fx:id="subtitleLabel" text="%register.subtitle"
+                   style="-fx-text-fill: #5f7f7d; -fx-font-size: 13;"/>
+
+            <!-- Rôle -->
+            <VBox spacing="6" maxWidth="380">
+                <Label fx:id="roleLabel" text="%register.role"
+                       style="-fx-text-fill: #5f7f7d; -fx-font-size: 12; -fx-font-weight: bold;"/>
+                <HBox spacing="12">
+                    <ToggleButton fx:id="btnEtudiant" text="%register.student"
+                                  onAction="#handleRoleToggle"
+                                  style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                         -fx-font-size: 13; -fx-padding: 10 18;
+                                         -fx-background-radius: 8; -fx-cursor: hand;"
+                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <ToggleButton fx:id="btnRecruteur" text="%register.recruiter"
+                                  onAction="#handleRoleToggle"
+                                  style="-fx-background-color: #ffffff; -fx-text-fill: #0d9488;
+                                         -fx-font-size: 13; -fx-padding: 10 18;
+                                         -fx-background-radius: 8; -fx-cursor: hand;
+                                         -fx-border-color: #0d9488; -fx-border-radius: 8;"
+                                  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" maxWidth="380">
+                <HBox spacing="10">
+                    <TextField fx:id="prenomField" promptText="%register.firstname" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                      -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                      -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                      -fx-background-radius: 8; -fx-font-size: 13;"/>
+                    <TextField fx:id="nomField" promptText="%register.lastname" HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                      -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                      -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                      -fx-background-radius: 8; -fx-font-size: 13;"/>
+                </HBox>
+                <TextField fx:id="emailField" promptText="%register.email"
+                           style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                  -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                  -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                  -fx-background-radius: 8; -fx-font-size: 13;"/>
+                <TextField fx:id="formationField" promptText="%register.formation"
+                           style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                  -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                  -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                  -fx-background-radius: 8; -fx-font-size: 13;"/>
+                <PasswordField fx:id="passwordField" promptText="%register.password"
+                               style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                      -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                      -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                      -fx-background-radius: 8; -fx-font-size: 13;"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="%register.confirm"
+                               style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                      -fx-prompt-text-fill: #99b8b6; -fx-padding: 12;
+                                      -fx-border-color: #99d6d0; -fx-border-radius: 8;
+                                      -fx-background-radius: 8; -fx-font-size: 13;"/>
+                <Label fx:id="errorLabel" text=""
+                       style="-fx-text-fill: #dc2626; -fx-font-size: 12;" wrapText="true"/>
+                <Button fx:id="registerButton" text="%register.button" onAction="#handleRegister" maxWidth="Infinity"
+                        style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                               -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 13;
+                               -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button fx:id="loginButton" text="%register.login" onAction="#handleLogin"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: transparent; -fx-text-fill: #0d9488;
+                               -fx-font-size: 12; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

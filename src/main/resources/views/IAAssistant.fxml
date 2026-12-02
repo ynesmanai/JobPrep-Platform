@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jobprep.controllers.IAAssistantController"
+            style="-fx-background-color: #f0fafa;">
+
+    <left>
+        <VBox style="-fx-background-color: #ffffff; -fx-min-width: 228;
+                     -fx-border-color: #c7e9e6; -fx-border-width: 0 1 0 0;">
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent;
+                               -fx-border-color: transparent;">
+                <VBox spacing="4" style="-fx-padding: 24 16 16 16;">
+                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 16 0;">
+                        <Label text="%app.name"
+                               style="-fx-text-fill: #0d9488; -fx-font-size: 22; -fx-font-weight: bold;"/>
+                        <Label text="%app.tagline"
+                               style="-fx-text-fill: #99d6d0; -fx-font-size: 14;"/>
+                    </HBox>
+                    <VBox alignment="CENTER" spacing="6"
+                          style="-fx-background-color: #e6f7f5; -fx-padding: 14; -fx-background-radius: 12;">
+                        <StackPane fx:id="avatarPane"
+                                   style="-fx-min-width: 72; -fx-min-height: 72; -fx-max-width: 72; -fx-max-height: 72;">
+                            <VBox alignment="CENTER"
+                                  style="-fx-background-color: #0d9488; -fx-min-width: 72; -fx-min-height: 72; -fx-background-radius: 36;">
+                                <Label fx:id="avatarLabel"
+                                       style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <ImageView fx:id="photoView" fitWidth="72" fitHeight="72"
+                                       preserveRatio="false" visible="false">
+                                <clip><javafx.scene.shape.Circle centerX="36" centerY="36" radius="36"/></clip>
+                            </ImageView>
+                        </StackPane>
+                        <Label fx:id="sidebarName" text="Utilisateur"
+                               style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                        <Label fx:id="sidebarRole" text="Student"
+                               style="-fx-text-fill: #0d9488; -fx-font-size: 11; -fx-background-color: #b2e8e3;
+                                      -fx-padding: 2 10; -fx-background-radius: 10;"/>
+                    </VBox>
+                    <Separator style="-fx-padding: 4 0;"/>
+                    <Button text="%nav.dashboard" onAction="#goDashboard" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button fx:id="btnProfil" text="%nav.profile" onAction="#goProfil" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button fx:id="btnCVs" text="%nav.mycvs" onAction="#goCVs" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button text="%nav.offers" onAction="#goOffres" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button fx:id="btnCandidatures" text="%nav.applications" onAction="#goCandidatures" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button text="%nav.ai" maxWidth="Infinity"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button fx:id="btnBonus" text="%nav.bonus" onAction="#goBonus" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Separator style="-fx-padding: 4 0;"/>
+
+                    <!-- Outils étudiant -->
+                    <VBox fx:id="etudiantSuggestions" spacing="4">
+                        <Label text="%ia.tools.student"
+                               style="-fx-text-fill: #99d6d0; -fx-font-size: 10; -fx-font-weight: bold; -fx-padding: 8 0 4 4;"/>
+                        <Button text="%ia.btn.analyze" onAction="#suggestionAnalyserCV" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.match" onAction="#suggestionMatcherOffre" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.interview" onAction="#suggestionEntretien" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.cover" onAction="#suggestionLettreMotiv" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.skills" onAction="#suggestionCompetences" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    </VBox>
+
+                    <!-- Outils recruteur -->
+                    <VBox fx:id="recruteurSuggestions" spacing="4">
+                        <Label text="%ia.tools.recruiter"
+                               style="-fx-text-fill: #99d6d0; -fx-font-size: 10; -fx-font-weight: bold; -fx-padding: 8 0 4 4;"/>
+                        <Button text="%ia.btn.write" onAction="#suggestionRedigerOffre" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.analyze.apps" onAction="#suggestionAnalyserCandidatures" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.questions" onAction="#suggestionQuestionsEntretien" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.criteria" onAction="#suggestionCriteres" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                        <Button text="%ia.btn.market" onAction="#suggestionMarche" maxWidth="Infinity"
+                                style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-font-size: 12;
+                                       -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    </VBox>
+
+                    <Separator style="-fx-padding: 4 0;"/>
+                    <Button text="%ia.clear" onAction="#clearChat" maxWidth="Infinity"
+                            style="-fx-background-color: transparent; -fx-text-fill: #5f7f7d; -fx-font-size: 12;
+                                   -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+                    <Button text="%nav.logout" onAction="#handleLogout" maxWidth="Infinity"
+                            style="-fx-background-color: #fff1f2; -fx-text-fill: #dc2626; -fx-font-size: 13;
+                                   -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;
+                                   -fx-border-color: #fecdd3; -fx-border-radius: 8;"/>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox style="-fx-background-color: #f0fafa;">
+            <HBox alignment="CENTER_LEFT" spacing="14"
+                  style="-fx-background-color: #ffffff; -fx-padding: 18 28;
+                         -fx-border-color: #c7e9e6; -fx-border-width: 0 0 1 0;">
+                <Label text="🤖" style="-fx-font-size: 28;"/>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="headerTitle" text="%ia.title"
+                           style="-fx-text-fill: #134e4a; -fx-font-size: 17; -fx-font-weight: bold;"/>
+                    <Label fx:id="headerSub" text="%ia.subtitle"
+                           style="-fx-text-fill: #5f7f7d; -fx-font-size: 12;"/>
+                </VBox>
+                <Label fx:id="statusLabel" text="%ia.status"
+                       style="-fx-text-fill: #059669; -fx-font-size: 12;"/>
+            </HBox>
+
+            <HBox fx:id="cvSelectorBar" alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #f8fffe; -fx-padding: 10 24;
+                         -fx-border-color: #c7e9e6; -fx-border-width: 0 0 1 0;">
+                <Label text="%ia.cv.selected"
+                       style="-fx-text-fill: #5f7f7d; -fx-font-size: 12; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="cvSelector" promptText="%ia.cv.choose"
+                          style="-fx-background-color: #ffffff; -fx-border-color: #99d6d0;
+                                 -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 12;"
+                          prefWidth="280"/>
+                <Label text="%ia.cv.hint"
+                       style="-fx-text-fill: #99b8b6; -fx-font-size: 11; -fx-font-style: italic;"/>
+            </HBox>
+
+            <ScrollPane fx:id="chatScroll" fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background: #f0fafa; -fx-background-color: #f0fafa; -fx-border-color: transparent;">
+                <VBox fx:id="chatContainer" spacing="16" style="-fx-padding: 24;"/>
+            </ScrollPane>
+
+            <VBox style="-fx-background-color: #ffffff; -fx-padding: 16 24;
+                         -fx-border-color: #c7e9e6; -fx-border-width: 1 0 0 0;">
+                <HBox spacing="12" alignment="CENTER">
+                    <TextArea fx:id="inputField" promptText="%ia.input.ph"
+                              prefRowCount="2" wrapText="true" HBox.hgrow="ALWAYS"
+                              onKeyPressed="#handleKeyPress"
+                              style="-fx-background-color: #f8fffe; -fx-text-fill: #134e4a;
+                                     -fx-prompt-text-fill: #99d6d0; -fx-padding: 10;
+                                     -fx-border-color: #99d6d0; -fx-border-radius: 10;
+                                     -fx-background-radius: 10; -fx-font-size: 13;"/>
+                    <Button fx:id="sendBtn" text="%ia.send" onAction="#handleSend"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                   -fx-font-size: 13; -fx-font-weight: bold; -fx-cursor: hand;
+                                   -fx-padding: 12 20; -fx-background-radius: 10;"/>
+                </HBox>
+                <Label text="%ia.footer"
+                       style="-fx-text-fill: #99d6d0; -fx-font-size: 11; -fx-padding: 6 0 0 0;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

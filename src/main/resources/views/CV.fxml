@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jobprep.controllers.CVController"
+      fx:id="rootPane"
+      style="-fx-background-color: #f5f7fa;">
+
+    <!-- PANNEAU GAUCHE : formulaire -->
+    <ScrollPane fx:id="leftScroll" fitToWidth="true"
+                style="-fx-background: #f5f7fa; -fx-background-color: #f5f7fa; -fx-border-color: #e0e4f0; -fx-border-width: 0 1 0 0;"
+                HBox.hgrow="ALWAYS" prefWidth="500">
+        <VBox spacing="16" style="-fx-padding: 28; -fx-background-color: #f5f7fa;">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="📄 My CV"
+                       style="-fx-text-fill: #134e4a; -fx-font-size: 20; -fx-font-weight: bold;"
+                       HBox.hgrow="ALWAYS"/>
+                <Button text="↩ Back" onAction="#handleRetour"
+                        style="-fx-background-color: transparent; -fx-text-fill: #0d9488;
+                               -fx-font-size: 12; -fx-cursor: hand; -fx-border-color: #c7e9e6;
+                               -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 6 14;"/>
+            </HBox>
+
+            <!-- Score -->
+            <VBox spacing="6" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #0d9488; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Completion score" style="-fx-text-fill: #0d9488; -fx-font-size: 12;" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="scoreLabel" style="-fx-text-fill: #0d9488; -fx-font-size: 12; -fx-font-weight: bold;"/>
+                </HBox>
+                <ProgressBar fx:id="scoreBar" maxWidth="Infinity" prefHeight="8"
+                             style="-fx-accent: #0d9488;"/>
+            </VBox>
+
+            <!-- Langue du CV -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <Label text="🌐 CV Language" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <Label text="Choose the language to generate the PDF"
+                       style="-fx-text-fill: #99d6d0; -fx-font-size: 11;"/>
+                <HBox spacing="10">
+                    <Button fx:id="btnLangFR" text="🇫🇷  French" onAction="#handleLangFR"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold;
+                                   -fx-padding: 7 18; -fx-background-radius: 7; -fx-cursor: hand;"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button fx:id="btnLangEN" text="🇬🇧  English" onAction="#handleLangEN"
+                            style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                   -fx-padding: 7 18; -fx-background-radius: 7; -fx-cursor: hand;
+                                   -fx-border-color: #c7e9e6; -fx-border-radius: 7;"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+            </VBox>
+
+            <!-- Titre + Template -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <Label text="📋 CV Information" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <Label text="CV Title" style="-fx-text-fill: #0d9488; -fx-font-size: 11;"/>
+                <TextField fx:id="titreCVField" promptText="E.g. Java Developer CV — Internship 2025"
+                           style="-fx-background-color: #f5f7fa; -fx-text-fill: #134e4a;
+                                  -fx-padding: 10; -fx-border-color: #c7e9e6;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-prompt-text-fill: #aaaacc;"/>
+                <Label text="Template" style="-fx-text-fill: #0d9488; -fx-font-size: 11;"/>
+                <HBox spacing="10">
+                    <Button fx:id="btnModerne" text="🎨 Modern" onAction="#handleTemplate"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold;
+                                   -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 7 16;"/>
+                    <Button fx:id="btnClassique" text="📰 Classic" onAction="#handleTemplate"
+                            style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                   -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 7 16;
+                                   -fx-border-color: #c7e9e6; -fx-border-radius: 7;"/>
+                    <Button fx:id="btnMinimaliste" text="⬜ Minimalist" onAction="#handleTemplate"
+                            style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488;
+                                   -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 7 16;
+                                   -fx-border-color: #c7e9e6; -fx-border-radius: 7;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Résumé -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <Label text="🎯 Summary / Objective" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <TextArea fx:id="resumeField" prefRowCount="3" wrapText="true"
+                          promptText="E.g. Master's student passionate about development..."
+                          style="-fx-background-color: #f5f7fa; -fx-control-inner-background: #f5f7fa;
+                                 -fx-text-fill: #134e4a; -fx-prompt-text-fill: #aaaacc; -fx-padding: 10;
+                                 -fx-border-color: #c7e9e6; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+            </VBox>
+
+            <!-- Compétences -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="⚡ Skills" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Add" onAction="#handleAddCompetence"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                   -fx-font-size: 11; -fx-font-weight: bold;
+                                   -fx-padding: 5 12; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                </HBox>
+                <VBox fx:id="competencesContainer" spacing="7"/>
+            </VBox>
+
+            <!-- Langues -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🌍 Languages" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Add" onAction="#handleAddLangue"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                                   -fx-font-size: 11; -fx-font-weight: bold;
+                                   -fx-padding: 5 12; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                </HBox>
+                <VBox fx:id="languesContainer" spacing="7"/>
+            </VBox>
+            <!-- Section Photo (à ajouter après le bloc Langue) -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16; -fx-border-color: #e0e4f0; -fx-border-radius: 10; -fx-background-radius: 10;">
+                <Label text="👤 Profile photo" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="Choose a photo" onAction="#handleSelectPhoto" style="-fx-background-color: #e6f7f5; -fx-text-fill: #0d9488; -fx-border-color: #c7e9e6; -fx-border-radius: 7;"/>
+                    <Button text="Delete" onAction="#handleRemovePhoto" style="-fx-background-color: transparent; -fx-text-fill: #e63946;"/>
+                </HBox>
+            </VBox>
+
+
+
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16; -fx-border-color: #e0e4f0; -fx-border-radius: 10; -fx-background-radius: 10;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🎨 Hobbies" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Add" onAction="#handleAddLoisir" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 11; -fx-padding: 5 12; -fx-background-radius: 7;"/>
+                </HBox>
+                <VBox fx:id="loisirsContainer" spacing="5"/>
+            </VBox>
+
+            <!-- Liens -->
+            <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-padding: 16;
+                                      -fx-border-color: #e0e4f0; -fx-border-radius: 10;
+                                      -fx-background-radius: 10;">
+                <Label text="🔗 Links" style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                <Label text="GitHub" style="-fx-text-fill: #0d9488; -fx-font-size: 11;"/>
+                <TextField fx:id="githubField" promptText="https://github.com/..."
+                           style="-fx-background-color: #f5f7fa; -fx-text-fill: #134e4a;
+                                  -fx-padding: 10; -fx-border-color: #c7e9e6;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-prompt-text-fill: #aaaacc;"/>
+                <Label text="Portfolio" style="-fx-text-fill: #0d9488; -fx-font-size: 11;"/>
+                <TextField fx:id="portfolioField" promptText="https://monportfolio.com"
+                           style="-fx-background-color: #f5f7fa; -fx-text-fill: #134e4a;
+                                  -fx-padding: 10; -fx-border-color: #c7e9e6;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-prompt-text-fill: #aaaacc;"/>
+                <Label text="LinkedIn" style="-fx-text-fill: #0d9488; -fx-font-size: 11;"/>
+                <TextField fx:id="linkedinField" promptText="https://linkedin.com/in/..."
+                           style="-fx-background-color: #f5f7fa; -fx-text-fill: #134e4a;
+                                  -fx-padding: 10; -fx-border-color: #c7e9e6;
+                                  -fx-border-radius: 7; -fx-background-radius: 7;
+                                  -fx-prompt-text-fill: #aaaacc;"/>
+            </VBox>
+
+            <!-- Boutons actions -->
+            <Label fx:id="messageLabel" text="" style="-fx-font-size: 13;"/>
+            <HBox spacing="10">
+                <Button text="💾 Save" onAction="#handleSave"
+                        style="-fx-background-color: #0d9488; -fx-text-fill: white;
+                               -fx-font-size: 13; -fx-font-weight: bold;
+                               -fx-padding: 11 22; -fx-background-radius: 8; -fx-cursor: hand;"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="📥 Export PDF" onAction="#handleExportPDF"
+                        style="-fx-background-color: #06d6a0; -fx-text-fill: white;
+                               -fx-font-size: 13; -fx-font-weight: bold;
+                               -fx-padding: 11 22; -fx-background-radius: 8; -fx-cursor: hand;"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+
+    <!-- PANNEAU DROIT : aperçu -->
+    <ScrollPane fx:id="rightScroll" fitToWidth="true"
+                style="-fx-background: #e8eaf0; -fx-background-color: #e8eaf0;"
+                HBox.hgrow="ALWAYS" prefWidth="500">
+        <VBox alignment="TOP_CENTER" style="-fx-padding: 24;">
+            <Label text="CV Preview"
+                   style="-fx-text-fill: #0d9488; -fx-font-size: 12; -fx-padding: 0 0 12 0;"/>
+            <VBox fx:id="cvPreview" spacing="0"
+                  style="-fx-background-color: #ffffff; -fx-padding: 0; -fx-min-height: 700;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 20, 0, 0, 4);"/>
+        </VBox>
+    </ScrollPane>
+
+</HBox>

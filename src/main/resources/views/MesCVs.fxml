@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jobprep.controllers.MesCVController"
+            style="-fx-background-color: #f0fafa;">
+    <left>
+        <VBox fx:id="sidebar" spacing="4"
+              style="-fx-background-color: #ffffff; -fx-padding: 24 16 24 16; -fx-min-width: 226;
+                     -fx-border-color: #c7e9e6; -fx-border-width: 0 1 0 0;">
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 16 0;">
+                <Label text="%app.name"
+                       style="-fx-text-fill: #0d9488; -fx-font-size: 22; -fx-font-weight: bold;"/>
+                <Label text="%app.tagline"
+                       style="-fx-text-fill: #99d6d0; -fx-font-size: 14;"/>
+            </HBox>
+            <VBox alignment="CENTER" spacing="6"
+                  style="-fx-background-color: #e6f7f5; -fx-padding: 14; -fx-background-radius: 12;">
+                <StackPane fx:id="avatarPane"
+                           style="-fx-min-width: 72; -fx-min-height: 72; -fx-max-width: 72; -fx-max-height: 72;">
+                    <VBox alignment="CENTER"
+                          style="-fx-background-color: #0d9488; -fx-min-width: 72; -fx-min-height: 72; -fx-background-radius: 36;">
+                        <Label fx:id="avatarLabel"
+                               style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <ImageView fx:id="photoView" fitWidth="72" fitHeight="72"
+                               preserveRatio="false" visible="false">
+                        <clip><javafx.scene.shape.Circle centerX="36" centerY="36" radius="36"/></clip>
+                    </ImageView>
+                </StackPane>
+                <Label fx:id="sidebarName" text="Utilisateur"
+                       style="-fx-text-fill: #134e4a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+            </VBox>
+            <Separator/>
+            <Button text="%nav.dashboard" onAction="#handleRetour" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.profile" onAction="#goProfil" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.mycvs" maxWidth="Infinity"
+                    style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.offers" onAction="#goOffres" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.applications" onAction="#goCandidatures" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="%nav.ai" onAction="#goIA" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Button fx:id="btnBonus" text="%nav.bonus" onAction="#goBonus" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #134e4a; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+            <Separator/>
+            <Button text="%nav.logout" onAction="#handleLogout" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #dc2626; -fx-font-size: 13;
+                           -fx-padding: 10 14; -fx-background-radius: 8; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="0" style="-fx-background-color: #f0fafa;">
+
+            <!-- Bandeau hero -->
+            <VBox alignment="CENTER_LEFT" spacing="6"
+                  style="-fx-background-color: linear-gradient(to right, #0d9488, #14b8a6);
+                         -fx-padding: 28 36 24 36;">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="%mycvs.title"
+                               style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;"/>
+                        <Label fx:id="nbCVLabel" text="0 CV(s)"
+                               style="-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 13;"/>
+                    </VBox>
+                    <Button text="%mycvs.new" onAction="#handleNouveauCV"
+                            style="-fx-background-color: white; -fx-text-fill: #0d9488;
+                                   -fx-font-size: 13; -fx-font-weight: bold;
+                                   -fx-padding: 11 22; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+
+                <HBox spacing="10" style="-fx-padding: 14 0 0 0;" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="%mycvs.search"
+                               onKeyReleased="#handleSearch"
+                               style="-fx-pref-width: 240; -fx-background-radius: 8;
+                                      -fx-border-radius: 8; -fx-border-color: rgba(255,255,255,0.4);
+                                      -fx-background-color: rgba(255,255,255,0.15);
+                                      -fx-text-fill: white; -fx-prompt-text-fill: rgba(255,255,255,0.6);
+                                      -fx-padding: 8 12; -fx-font-size: 13;"/>
+                    <ComboBox fx:id="filterTemplate" onAction="#handleFilter"
+                              promptText="%mycvs.all.templates"
+                              style="-fx-background-radius: 8; -fx-border-radius: 8;
+                                     -fx-border-color: rgba(255,255,255,0.4);
+                                     -fx-background-color: rgba(255,255,255,0.15);
+                                     -fx-text-fill: white; -fx-font-size: 13; -fx-padding: 4 8;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="%mycvs.sort" style="-fx-text-fill: white; -fx-font-size: 12;"/>
+                    <ComboBox fx:id="sortBox" onAction="#handleSort"
+                              style="-fx-background-radius: 8; -fx-border-radius: 8;
+                                     -fx-border-color: rgba(255,255,255,0.4);
+                                     -fx-background-color: rgba(255,255,255,0.15);
+                                     -fx-text-fill: white; -fx-font-size: 12; -fx-padding: 4 8;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Statistiques rapides -->
+            <HBox spacing="0" style="-fx-background-color: white; -fx-border-color: #c7e9e6; -fx-border-width: 0 0 1 0;">
+                <VBox alignment="CENTER" HBox.hgrow="ALWAYS" spacing="2" style="-fx-padding: 14 0;">
+                    <Label fx:id="statTotalLabel" text="0"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #0d9488;"/>
+                    <Label text="%mycvs.stat.total" style="-fx-font-size: 11; -fx-text-fill: #5f7f7d;"/>
+                </VBox>
+                <Separator orientation="VERTICAL"/>
+                <VBox alignment="CENTER" HBox.hgrow="ALWAYS" spacing="2" style="-fx-padding: 14 0;">
+                    <Label fx:id="statModerneLabel" text="0"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #6366f1;"/>
+                    <Label text="%mycvs.stat.modern" style="-fx-font-size: 11; -fx-text-fill: #5f7f7d;"/>
+                </VBox>
+                <Separator orientation="VERTICAL"/>
+                <VBox alignment="CENTER" HBox.hgrow="ALWAYS" spacing="2" style="-fx-padding: 14 0;">
+                    <Label fx:id="statClassiqueLabel" text="0"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #f59e0b;"/>
+                    <Label text="%mycvs.stat.classic" style="-fx-font-size: 11; -fx-text-fill: #5f7f7d;"/>
+                </VBox>
+                <Separator orientation="VERTICAL"/>
+                <VBox alignment="CENTER" HBox.hgrow="ALWAYS" spacing="2" style="-fx-padding: 14 0;">
+                    <Label fx:id="statMinimalisteLabel" text="0"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                    <Label text="%mycvs.stat.minimalist" style="-fx-font-size: 11; -fx-text-fill: #5f7f7d;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Liste des CVs -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+                <VBox fx:id="cvsContainer" spacing="14" style="-fx-padding: 24 36;"/>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
